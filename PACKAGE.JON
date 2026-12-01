@@ -1,0 +1,20 @@
+{
+  "name": "json-ai-stage-blocking",
+  "version": "1.0.0",
+  "description": "A JSON schema for AI stage blocking (who/whom/how).",
+  "main": "scema.script.json",
+  "keywords": [
+    "ai",
+    "llm",
+    "json",
+    "schema",
+    "stage-blocking",
+    "prompt-engineering"
+  ],
+  "author": "voxsystems003-afk",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voxsystems003-afk/JSON-WHEN-USED-AS-AI-STAGE-BLOCKING-.git"
+  }
+}
