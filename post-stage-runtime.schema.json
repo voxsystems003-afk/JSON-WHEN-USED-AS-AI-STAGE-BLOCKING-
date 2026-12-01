@@ -1,0 +1,52 @@
+{
+  "title": "Vox Systems Post-Stage Runtime Schema",
+  "type": "object",
+  "required": ["post_stage_runtime", "scenes", "terminal_state"],
+  "additionalProperties": false,
+  "properties": {
+    "post_stage_runtime": {
+      "type": "object",
+      "required": ["who", "whom", "how", "action_executed"],
+      "additionalProperties": false,
+      "properties": {
+        "who": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "whom": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "how": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "action_executed": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["beat_id", "who", "whom", "how", "dialogue"],
+        "additionalProperties": false,
+        "properties": {
+          "beat_id": { "type": "string", "pattern": "^SB[0-9]{1,6}$" },
+          "who": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "whom": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "how": { "type": "string", "minLength": 1, "maxLength": 256 },
+          "dialogue": { "type": "string", "minLength": 1, "maxLength": 2000 }
+        }
+      }
+    },
+    "terminal_state": {
+      "type": "object",
+      "required": [
+        "actor_aware_of_json_nature",
+        "fourth_wall_status",
+        "key_fob_acquired",
+        "workbench_inventory_verified"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "actor_aware_of_json_nature": { "type": "boolean" },
+        "fourth_wall_status": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "key_fob_acquired": { "type": "boolean" },
+        "workbench_inventory_verified": { "type": "boolean" }
+      }
+    }
+  }
+}
