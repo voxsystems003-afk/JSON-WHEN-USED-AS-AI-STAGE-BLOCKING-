@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="An interactive visual guide to non-commutative operations and causal attention.">
+  <title>Order Matters — Algebra & Attention</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b12;--panel:#101725;--line:#263449;--text:#e5edf8;--muted:#9aabc1;--cyan:#67e8f9;--pink:#f0abfc;--amber:#fcd34d;--green:#6ee7b7}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#172b43 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(980px,100% - 32px);margin:0 auto;padding:56px 0 72px}.eyebrow{font:600 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(2.4rem,7vw,4.7rem);line-height:1.04;letter-spacing:-.06em;margin:12px 0 16px}.intro{max-width:680px;color:var(--muted);font-size:1.08rem;margin:0 0 34px}.panel{background:linear-gradient(145deg,rgba(18,28,44,.96),rgba(10,15,25,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 24px 70px #0005;margin:18px 0}.panel h2{margin:0 0 8px;font-size:1.25rem;letter-spacing:-.02em}.sub{color:var(--muted);margin:0 0 22px}.slider-row{display:flex;align-items:center;gap:18px}.slider-row input{width:100%;accent-color:var(--cyan)}.number{min-width:74px;text-align:right;font:600 14px ui-monospace,SFMono-Regular,monospace;color:var(--cyan)}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}.result{border:1px solid var(--line);border-radius:15px;padding:18px;background:#080e18}.result .label{font:600 11px ui-monospace,SFMono-Regular,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.result .formula{font:500 14px ui-monospace,SFMono-Regular,monospace;margin-top:8px;color:var(--text)}.result output{display:block;font:700 clamp(1.5rem,5vw,2.1rem) ui-monospace,SFMono-Regular,monospace;margin-top:10px;color:var(--pink);overflow-wrap:anywhere}.result:nth-child(2) output{color:var(--amber)}.agreement{margin:15px 0 0;color:var(--green);font:600 13px ui-monospace,SFMono-Regular,monospace}.math-note{color:var(--muted);font-size:.92rem;margin:13px 0 0}.equation{overflow-x:auto;padding:14px 16px;border-radius:12px;background:#080e18;border:1px solid var(--line);font:14px/1.8 ui-monospace,SFMono-Regular,monospace;color:#d9e7f8}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.step{border:1px solid var(--line);border-radius:14px;padding:16px;background:#0b111c}.step b{display:block;color:var(--cyan);font:600 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em;margin-bottom:8px}.step p{margin:0;color:var(--muted);font-size:.91rem}.caveat{border-left:3px solid var(--amber);padding:10px 14px;color:var(--muted);background:#fcd34d0b;margin-top:18px;font-size:.92rem}.footer{margin-top:24px;color:#718198;font:11px ui-monospace,SFMono-Regular,monospace;text-transform:uppercase;letter-spacing:.1em}
+    @media(max-width:620px){main{padding-top:36px}.results,.steps{grid-template-columns:1fr}.slider-row{gap:10px}.panel{border-radius:17px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Interactive explainer · Algebra × transformers</div>
+    <h1>Order matters.</h1>
+    <p class="intro">The same operations—or the same tokens—can produce different results when their order changes. Explore a simple algebra example, then see the connection to causal self-attention.</p>
+
+    <section class="panel" aria-labelledby="algebra-heading">
+      <h2 id="algebra-heading">01 / Function composition</h2>
+      <p class="sub">Let A(x) = 2x and B(x) = x². Move the slider to compare the two possible orders.</p>
+      <div class="slider-row"><label for="x-slider">Input <span class="number" id="x-value">2</span></label><input id="x-slider" type="range" min="-5" max="5" step="0.1" value="2" aria-label="Choose input x from negative five to five"></div>
+      <div class="results" aria-live="polite">
+        <article class="result"><div class="label">A, then B</div><div class="formula">B(A(x)) = (2x)² = 4x²</div><output id="ba-value">16</output></article>
+        <article class="result"><div class="label">B, then A</div><div class="formula">A(B(x)) = 2(x²) = 2x²</div><output id="ab-value">8</output></article>
+      </div>
+      <p class="agreement" id="agreement" role="status">Different results: order changes the output.</p>
+      <p class="math-note">They agree exactly when 4x² = 2x², which gives x = 0. For every other real x, these two compositions differ.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="attention-heading">
+      <h2 id="attention-heading">02 / Causal self-attention</h2>
+      <p class="sub">A decoder processes tokens in positions. Its causal mask lets each position attend only to itself and earlier positions.</p>
+      <div class="equation" aria-label="Attention equation">Q = XW<sub>Q</sub>, &nbsp; K = XW<sub>K</sub>, &nbsp; V = XW<sub>V</sub><br>Attention(Q,K,V) = softmax(QKᵀ / √d<sub>k</sub> + M)V</div>
+      <div class="steps">
+        <article class="step"><b>1 · REORDER</b><p>Moving token blocks changes their sequence positions. Positional information can change with them.</p></article>
+        <article class="step"><b>2 · MASK</b><p>The causal mask is tied to positions, so the set of preceding tokens visible to each token can change.</p></article>
+        <article class="step"><b>3 · OUTPUT</b><p>Changed attention context can change later representations and the next-token distribution.</p></article>
+      </div>
+      <div class="caveat"><strong>Important nuance:</strong> fixed model weights do not change, but different input order does not guarantee a different output in every possible case. The result depends on the inputs, positional encoding, and model.</div>
+    </section>
+    <div class="footer">Weights stay fixed · Input order changes context</div>
+  </main>
+  <script>
+    const slider = document.getElementById('x-slider');
+    const xValue = document.getElementById('x-value');
+    const baValue = document.getElementById('ba-value');
+    const abValue = document.getElementById('ab-value');
+    const agreement = document.getElementById('agreement');
+    function update() {
+      const x = Number(slider.value);
+      const firstThenSecond = 4 * x * x;
+      const secondThenFirst = 2 * x * x;
+      xValue.textContent = Number.isInteger(x) ? String(x) : x.toFixed(1);
+      baValue.textContent = Number(firstThenSecond.toFixed(4)).toString();
+      abValue.textContent = Number(secondThenFirst.toFixed(4)).toString();
+      agreement.textContent = x === 0 ? 'Both orders agree at x = 0.' : 'Different results: order changes the output.';
+    }
+    slider.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>
