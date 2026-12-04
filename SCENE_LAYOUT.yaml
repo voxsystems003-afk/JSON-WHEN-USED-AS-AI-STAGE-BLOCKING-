@@ -1,0 +1,25 @@
+layout: two_metal_cabinets_side_by_side (left_closed, right_open)
+background: light_gray_studio_backdrop_and_floor
+left_cabinet:
+  finish: brushed_silver_metal
+  top_label: "Top Cap"
+  lock: circular_key_lock_with_two_dark_keys
+  sliders:
+    - id: S1
+      label: INDEX
+      scale: 0_to_1
+      position: lower_mid (~0.25-0.30)
+    - id: S2
+      label: TRAVERSE
+      scale: 0_to_1
+      position: mid (~0.40-0.45)
+    - id: S3
+      label: STROKE
+      scale: 0_to_1
+      position: upper_mid (~0.55-0.60)
+right_cabinet:
+  finish: brushed_silver_exterior, dark_gray_interior
+  door: open_right_with_translucent_gray_panel
+  left_mechanism: vertical_lead_screw_and_rails, black_stepper_motors, horizontal_silver_pusher_rod
+  right_base: circular_multi_tier_silver_turntable
+  tower: stacked_colored_jenga_blocks (cyan, yellow, orange, red, green, light_blue, lavender; protruding blocks at upper_mid left [lavender] and right [light_blue])
