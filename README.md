@@ -1,3 +1,5 @@
+<h1 align="center">✅</h1>
+
 # JSON WHEN USED AS AI STAGE BLOCKING
 
 **SCHEMA FOR AI MODELS**
@@ -30,9 +32,9 @@ The JSON provides a rigid stage (the schema), but leaves the performance open (t
 
 ## Tip: Use Boolean Tags for Conditional Blocking
 
-When you need a specific stage direction, watermark, or UI element to appear only sometimes, use a **boolean tag** (`true` / `false`) in your schema. 
+When you need a specific stage direction, watermark, or UI element to appear only sometimes, use a **boolean tag** (`true` / `false`) in your schema.
 
-Instead of writing long prose to explain that a prop is absent, just set `"prop_present": false`. If the AI (or the rendering engine) reads a boolean, it treats it as an absolute stage condition. 
+Instead of writing long prose to explain that a prop is absent, just set `"prop_present": false`. If the AI (or the rendering engine) reads a boolean, it treats it as an absolute stage condition.
 
 ```json
 "scene_metadata": {
