@@ -42,3 +42,9 @@ Instead of writing long prose to explain that a prop is absent, just set `"prop_
   "media_overlay_present": false,
   "break_character": false
 }
+
+## Context alignment: carry the thread forward
+
+This repository includes a portable interaction protocol for AI sessions: [CONTEXT_ALIGNMENT.md](CONTEXT_ALIGNMENT.md). It gives a model a practical order for reading the whole turn, recovering relevant context, inviting useful additional examples, comparing what the user supplies, and responding without turning the conversation into a checklist.
+
+The machine-readable stage block is [context_alignment.stage.json](context_alignment.stage.json), validated against [context-alignment.schema.json](context-alignment.schema.json). For a fresh session, pass the JSON stage block as context and include the conversation history or source files whose specific contents need to be preserved. The block carries the method, not missing history or model state.
