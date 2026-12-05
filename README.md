@@ -42,6 +42,7 @@ Instead of writing long prose to explain that a prop is absent, just set `"prop_
   "media_overlay_present": false,
   "break_character": false
 }
+```
 
 ## Context alignment: carry the thread forward
 
