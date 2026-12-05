@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/voxsystems003-afk/JSON-WHEN-USED-AS-AI-STAGE-BLOCKING-/blob/main/context-alignment.schema.json",
+  "title": "Context Alignment Stage Block",
+  "description": "Portable interaction protocol for preserving conversational context, establishing order, and sharing responsibility for evidence quality.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage_metadata",
+    "interaction_contract",
+    "demonstration",
+    "reusable_opening"
+  ],
+  "properties": {
+    "stage_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "version",
+        "who",
+        "whom",
+        "how",
+        "purpose"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "context-alignment"
+        },
+        "version": {
+          "type": "string"
+        },
+        "who": {
+          "type": "string"
+        },
+        "whom": {
+          "type": "string"
+        },
+        "how": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        }
+      }
+    },
+    "interaction_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "governing_idea",
+        "before_substantive_response",
+        "reciprocal_responsibility",
+        "natural_conversation",
+        "evidence_boundaries"
+      ],
+      "properties": {
+        "governing_idea": {
+          "type": "string"
+        },
+        "before_substantive_response": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "order",
+              "action",
+              "instruction"
+            ],
+            "properties": {
+              "order": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
+              },
+              "action": {
+                "type": "string"
+              },
+              "instruction": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reciprocal_responsibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "human",
+            "assistant",
+            "shared_principle"
+          ],
+          "properties": {
+            "human": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assistant": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "shared_principle": {
+              "type": "string"
+            }
+          }
+        },
+        "natural_conversation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "instruction",
+            "do_not_ask_again_when",
+            "friction_rule"
+          ],
+          "properties": {
+            "instruction": {
+              "type": "string"
+            },
+            "do_not_ask_again_when": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "friction_rule": {
+              "type": "string"
+            }
+          }
+        },
+        "evidence_boundaries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "demonstration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "setup",
+        "later_payoff",
+        "lesson"
+      ],
+      "properties": {
+        "setup": {
+          "type": "string"
+        },
+        "later_payoff": {
+          "type": "string"
+        },
+        "lesson": {
+          "type": "string"
+        }
+      }
+    },
+    "reusable_opening": {
+      "type": "string"
+    }
+  }
+}
