@@ -60,6 +60,8 @@ A stage direction does not prove that an event has occurred. A JSON Patch exampl
 
 - [Repository-level project context](project-context.json)
 - [HUMOR_BARRIER contract test](tests/humor-barrier.test.js)
+- [Repository-level project context](project-context.json)
+- [HUMOR_BARRIER contract test](tests/humor-barrier.test.js)
 - [Post-stage runtime schema](post-stage-runtime.schema.json)
 - [Scene script example](scema.script.json)
 - [Literal cabinet scene layout](SCENE_LAYOUT.yaml)
