@@ -46,7 +46,7 @@ Instead of writing long prose to explain that a prop is absent, use a value such
 
 ## HUMOR BARRIER
 
-A global, inherited interpretive container preserves humor across stage definition, dialogue, visual direction, scene state, transitions, source code, user-interface text, gameplay events, examples, tests, and documentation without assuming every segment is humorous. Each participating repository declares its own root instance; cross-repository inheritance is not automatic. See [HUMOR_BARRIER.md](HUMOR_BARRIER.md), its [JSON Schema](humor-barrier/humor-barrier.schema.json), and the annotated [scene script example](scema.script.json).
+A global, inherited interpretive container preserves humor across stage definition, dialogue, visual direction, scene state, transitions, source code, user-interface text, gameplay events, examples, tests, and documentation without assuming every segment is humorous. Each participating repository declares its own root instance in [project-context.json](project-context.json); the scene script also carries a standalone copy. Cross-repository inheritance is not automatic. The repository contract test checks both declarations against the shared schema subset and checks the documented mountain-goat delayed visual gag. See [HUMOR_BARRIER.md](HUMOR_BARRIER.md), its [JSON Schema](humor-barrier/humor-barrier.schema.json), and [tests/humor-barrier.test.js](tests/humor-barrier.test.js).
 
 ## Keep Three Layers Distinct
 
@@ -58,6 +58,8 @@ A stage direction does not prove that an event has occurred. A JSON Patch exampl
 
 ## Core Files
 
+- [Repository-level project context](project-context.json)
+- [HUMOR_BARRIER contract test](tests/humor-barrier.test.js)
 - [Post-stage runtime schema](post-stage-runtime.schema.json)
 - [Scene script example](scema.script.json)
 - [Literal cabinet scene layout](SCENE_LAYOUT.yaml)
