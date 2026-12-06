@@ -46,7 +46,7 @@ Instead of writing long prose to explain that a prop is absent, use a value such
 
 ## HUMOR BARRIER
 
-A global, inherited interpretive container preserves humor across stage definition, dialogue, visual direction, scene state, transitions, and documentation without assuming every segment is humorous. See [HUMOR_BARRIER.md](HUMOR_BARRIER.md), its [JSON Schema](humor-barrier/humor-barrier.schema.json), and the annotated [scene script example](scema.script.json).
+A global, inherited interpretive container preserves humor across stage definition, dialogue, visual direction, scene state, transitions, source code, user-interface text, gameplay events, examples, tests, and documentation without assuming every segment is humorous. Each participating repository declares its own root instance; cross-repository inheritance is not automatic. See [HUMOR_BARRIER.md](HUMOR_BARRIER.md), its [JSON Schema](humor-barrier/humor-barrier.schema.json), and the annotated [scene script example](scema.script.json).
 
 ## Keep Three Layers Distinct
 
