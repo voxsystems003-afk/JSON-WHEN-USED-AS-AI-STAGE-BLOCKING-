@@ -1,51 +1,38 @@
-<h1 align="center">✅</h1>
-
 # JSON WHEN USED AS AI STAGE BLOCKING
 
-**SCHEMA FOR AI MODELS**
+**Schema and examples for AI stage blocking.**
 
-Most people use prompts to ask an AI a question. This repository uses JSON to cast the AI in a play. 
+Most people use prompts to ask an AI a question. This repository uses structured JSON to describe a performance: who is speaking, whom they address, and how the exchange is mediated.
 
-When you drop a structured JSON payload into a model, you are not just passing data—you are providing **stage blocking**. You are defining who is speaking, who they are talking to, and the physical or digital medium of the exchange. 
+## The concept: who / whom / how
 
-This turns a generic "helpful assistant" into a specific actor bound by the constraints of the scene.
+- **Who** — the actor initiating the scene (for example, `OPERATOR`, `SYSTEM`, or `AUDITOR`).
+- **Whom** — the addressee (for example, `MACHINE`, `USER`, or `READER`).
+- **How** — the medium of the exchange (for example, `keyboard`, `in-person`, `device`, or `cold-drop`).
 
-## The Concept: Who / Whom / How
+The JSON provides a structured stage while leaving the performance details open to interpretation within the supplied constraints.
 
-Standard prompting relies on the AI's default training. Stage blocking overrides the default by explicitly defining the environment. 
+## Keep three layers distinct
 
-- **Who** (The Speaker): The actor initiating the scene (e.g., `OPERATOR`, `SYSTEM`, `AUDITOR`).
-- **Whom** (The Addressee): Who the speaker is facing (e.g., `MACHINE`, `USER`, `READER`).
-- **How** (The Medium): The interface of the exchange. 
-  - `keyboard` (deliberate, typed, visible)
-  - `in-person` (voice, tone, immediate)
-  - `device` (screen-mediated, isolated)
-  - `cold-drop` (no prior context, read as a file)
+1. **Stage definition** describes performance direction: who, whom, and how.
+2. **Scene state** records structured entities and relationships, including actors, props, and attachments.
+3. **State transition** applies ordered mutations to scene state, using JSON Patch.
 
-When you define these fields, the AI stops trying to *help* you and starts trying to *be* the character. 
+The stage-blocking format does not, by itself, prove that a described event has occurred. Likewise, a patch example is not an authoritative scene-state record.
 
-## The 曖昧 (Ambiguity) Principle
+## Core files
 
-Why does this work? Because of **曖昧** (the Japanese concept of ambiguity). 
+- [Post-stage runtime schema](post-stage-runtime.schema.json)
+- [Scene script example](scema.script.json)
+- [Literal cabinet scene layout](SCENE_LAYOUT.yaml)
+- [Scene-state guide](scene-state/README.md)
+- [Scene-state schema](scene-state/scene-state.schema.json)
+- [JSON Patch schema](scene-state/json-patch.schema.json)
+- [Toaster attachment test fixture](scene-state/examples/attach-toaster-to-tracked-loader.patch.json)
 
-The JSON provides a rigid stage (the schema), but leaves the performance open (the dialogue). The AI is forced to fill in the emotional and contextual gaps. It knows *where* it is standing and *who* it is talking to, but it has to figure out *how* to act. 
+## Repository navigation
 
-## Tip: Use Boolean Tags for Conditional Blocking
+- [Flat repository map](tree.md)
+- [AI-oriented project index](llms.txt)
 
-When you need a specific stage direction, watermark, or UI element to appear only sometimes, use a **boolean tag** (`true` / `false`) in your schema.
-
-Instead of writing long prose to explain that a prop is absent, just set `"prop_present": false`. If the AI (or the rendering engine) reads a boolean, it treats it as an absolute stage condition.
-
-```json
-"scene_metadata": {
-  "watermark_active": true, 
-  "media_overlay_present": false,
-  "break_character": false
-}
-```
-
-## Scene state and state transitions
-
-Stage blocking defines performance direction (`who`, `whom`, `how`). Scene state separately records actors, props, and attachment relationships; JSON Patch records ordered mutations to that state. These layers are intentionally kept separate.
-
-See [Scene State and JSON Patch](scene-state/README.md), the [scene-state schema](scene-state/scene-state.schema.json), the [JSON Patch schema](scene-state/json-patch.schema.json), and the [toaster attachment example](scene-state/examples/attach-toaster-to-tracked-loader.patch.json).
+For the toaster fixture's status and preconditions, see [Scene State and JSON Patch](scene-state/README.md). It demonstrates a proposed attachment; it does not assert that the toaster has already been recovered.
