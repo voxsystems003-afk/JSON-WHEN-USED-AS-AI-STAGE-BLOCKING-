@@ -8,7 +8,9 @@ Its purpose is to prevent humor from being silently discarded, flattened, normal
 
 ## Placement and inheritance
 
-Place one `humor_barrier` object at the document root. All child material inherits it: stage definition, scene metadata, every beat and dialogue line, visual direction, props and delayed visual gags, scene-state descriptions, state-transition examples, documentation, summaries, reviews, and transformations.
+The canonical repository-wide instance lives at the root of [`project-context.json`](project-context.json). Each participating repository has its own instance; repository links do not create cross-repository inheritance. A self-contained stage artifact may also carry a local copy so it remains interpretable when moved or supplied by itself. In this repository, [`scema.script.json`](scema.script.json) retains that standalone copy. Both declarations are checked against the same schema and kept in agreement by the contract tests.
+
+Place one `humor_barrier` object at the root of the relevant context. All child material inherits it: stage definition, scene metadata, every beat and dialogue line, visual direction, props and delayed visual gags, scene-state descriptions, state-transition examples, documentation, summaries, reviews, and transformations.
 
 Do not copy the full barrier into every beat. The root container is the shared context; local annotations point to particular cues.
 
@@ -49,9 +51,15 @@ The root `humor_barrier` has been added to [scema.script.json](scema.script.json
 
 The source dialogue is retained. The annotations explain the cues; they do not replace the script.
 
+## Repository-wide context and delayed visual gag
+
+The repository root declaration in [`project-context.json`](project-context.json) records the user's stated intent for the mountain-goat photos in one cubicle in the *AI at a Call Center* scene: they are an intentional delayed visual gag. Preserve the original visual setup and connect later goat references to that payoff. Do not treat the images as an accidental insertion or invent a separate goat gag. This annotation records creative intent; it does not assert an event or game state.
+
+The related context-alignment demonstration is in the companion [context-alignment PR #3](https://github.com/voxsystems003-afk/JSON-WHEN-USED-AS-AI-STAGE-BLOCKING-/pull/3), which describes the setup/payoff relationship. The project-root declaration keeps the supplied intent available to this repository even when that separate PR branch is not present in the current checkout.
+
 ## Machine-readable contract
 
-[humor-barrier/humor-barrier.schema.json](humor-barrier/humor-barrier.schema.json) defines the barrier object. It validates the barrier object itself, not the entire existing scene script. The existing `post-stage-runtime.schema.json` describes a different root envelope; this first pass does not silently alter that schema or claim the current script conforms to it.
+[humor-barrier/humor-barrier.schema.json](humor-barrier/humor-barrier.schema.json) defines the barrier object. The repository test runs a bounded validator for every JSON Schema keyword used by this contract against both the project-root and standalone scene declarations. It also checks the annotation quotes against their source beats. This is not a full Draft 2020-12 validator and does not enforce model/runtime behavior. The existing `post-stage-runtime.schema.json` describes a different root envelope; this first pass does not silently alter that schema or claim the current script conforms to it.
 
 **Design rule:** the HUMOR_BARRIER is everywhere by inheritance, while humor itself is identified only where the material supports it.
 
@@ -64,9 +72,11 @@ Each participating repository must declare its own root-level `humor_barrier` ob
 
 Pass 3 applies that pattern to both connected projects:
 
-- This repository declares the barrier in `scema.script.json`.
+- This repository declares its canonical repository-wide barrier in `project-context.json`, with a standalone scene copy in `scema.script.json`.
 - `voxsystems003-afk/backstage-verification-game` declares the same barrier at the root of `project-context.json`.
 
 Both instances use the same scope vocabulary and preservation rules. Their local annotations may differ: annotate only humor cues supported by that repository's material. An empty annotation list means no cue has been asserted in that instance; it does not mean the barrier is inactive.
+
+The mountain-goat visual gag is explicitly recorded in the repository-root annotation; the four robot-scene cues remain locally annotated in the standalone scene script. This separates repository-wide creative context from scene-local cues.
 
 The barrier remains an interpretive-preservation contract. A machine-readable declaration and a passing structural test do not, by themselves, prove that a model or runtime will obey it. No joke classifier or runtime rewrite mechanism is introduced by this pass.
