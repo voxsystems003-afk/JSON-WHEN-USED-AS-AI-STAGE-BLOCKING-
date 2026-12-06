@@ -43,7 +43,13 @@
           "examples",
           "documentation",
           "summaries",
-          "reviews"
+          "reviews",
+          "source_code",
+          "user_interface_text",
+          "gameplay_events",
+          "test_fixtures",
+          "repository_metadata",
+          "developer_examples"
         ]
       }
     },
