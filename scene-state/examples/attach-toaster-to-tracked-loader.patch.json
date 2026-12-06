@@ -1,0 +1,31 @@
+[
+  {
+    "op": "add",
+    "path": "/actors/0/held_item_ref",
+    "value": "prop_toaster"
+  },
+  {
+    "op": "add",
+    "path": "/key_props/-",
+    "value": {
+      "prop_id": "prop_toaster",
+      "name": "Recovered Household Toaster",
+      "category": "attached_prop",
+      "parent_actor": "actor_tracked_loader",
+      "attachment_point": "ParcelGrip",
+      "transform_space": "parent_relative",
+      "relative_transform": {
+        "pos_x": 0,
+        "pos_y": 0,
+        "pos_z": 0,
+        "rot_pitch": 0,
+        "rot_yaw": 0,
+        "rot_roll": 0
+      },
+      "scale": 1,
+      "target_height_cm": 22,
+      "state": "HeldForClassificationReview",
+      "primary_color_hex": "#B7B7B7"
+    }
+  }
+]
