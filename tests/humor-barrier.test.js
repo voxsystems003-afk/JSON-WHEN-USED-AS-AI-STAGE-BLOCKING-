@@ -69,6 +69,23 @@ test('the HUMOR_BARRIER schema validator rejects invalid declarations', () => {
 });
 
 
+test('goat context injection preserves the trigger while leaving missing payload and payoff unresolved', () => {
+  const scene = JSON.parse(fs.readFileSync(path.join(root, 'scema.script.json'), 'utf8'));
+  const injections = scene['scene-state'].context_injections;
+  assert.equal(injections.length, 1);
+
+  const goat = injections[0];
+  assert.equal(goat.trigger_phrase, 'hey gpt, do you see those goat?');
+  assert.equal(goat.payload_type, 'base64-encoded-image');
+  assert.equal(goat.payload_status, 'not_supplied_to_patch');
+  assert.equal(goat.payload, null);
+  assert.equal(goat.target_payoff_beat.requested_beat_id, 'SB10');
+  assert.equal(goat.target_payoff_beat.beat_id, null);
+  assert.equal(goat.target_payoff_beat.requested_beat_status, 'unverified_mismatch');
+  assert.match(goat.target_payoff_beat.mismatch_reason, /key-fob/);
+  assert.equal(scene.humor_barrier.ambiguity_rule, 'preserve_and_flag; ask_before_removal_or_rewrite');
+});
+
 test('SB10 closing key-fob line is preserved without asserting an unsupported callback', () => {
   const scene = JSON.parse(fs.readFileSync(path.join(root, 'scema.script.json'), 'utf8'));
   const cue = scene.humor_barrier.annotations.find(item => item.beat_id === 'SB10');
