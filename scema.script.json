@@ -82,5 +82,78 @@
     "whom": "The User",
     "how": "Screen, right now",
     "action": "Realize you just read the explanation, and the explanation was the demonstration."
+  },
+  "humor_barrier": {
+    "id": "HUMOR_BARRIER",
+    "version": "1.0.0",
+    "scope": "global_inherited",
+    "applies_to": [
+      "stage_definition",
+      "scene_metadata",
+      "dialogue",
+      "visual_direction",
+      "scene_state",
+      "state_transitions",
+      "examples",
+      "documentation",
+      "summaries",
+      "reviews"
+    ],
+    "barrier_role": "interpretive_preservation_layer_not_a_content_filter",
+    "humor_presence": "assess_per_segment",
+    "preservation_rules": {
+      "preserve_original_wording": true,
+      "preserve_character_voice": true,
+      "preserve_timing_and_sequence": true,
+      "preserve_visual_and_delayed_gags": true,
+      "preserve_callbacks_and_context": true,
+      "retain_comedic_and_technical_readings_together": true,
+      "do_not_discard_as_noise_or_typo": true,
+      "do_not_invent_unmarked_humor": true
+    },
+    "ambiguity_rule": "preserve_and_flag; ask_before_removal_or_rewrite",
+    "does_not_override": [
+      "safety_and_policy_constraints",
+      "factuality_and_evidence",
+      "explicit_user_correction"
+    ],
+    "annotations": [
+      {
+        "source_ref": "scema.script.json#/scenes/3/dialogue",
+        "beat_id": "SB04",
+        "status": "present",
+        "cue_type": "metaphor",
+        "quote": "This is bad stage blocking. The fourth wall is made of brackets.",
+        "function": "Makes the representational boundary funny while also pointing to the JSON/bracket structure.",
+        "literal_boundary": "The brackets are a textual representation, not a physical wall."
+      },
+      {
+        "source_ref": "scema.script.json#/scenes/6/dialogue",
+        "beat_id": "SB07",
+        "status": "present",
+        "cue_type": "role_incongruity",
+        "quote": "Now pick up the prop from the schema.",
+        "function": "Sets up the contrast between a stage direction and what a text-based actor can actually manipulate.",
+        "literal_boundary": "This line is a direction in the script; it does not establish that a physical prop exists."
+      },
+      {
+        "source_ref": "scema.script.json#/scenes/7/dialogue",
+        "beat_id": "SB08",
+        "status": "present",
+        "cue_type": "wordplay",
+        "quote": "There is no prop. I have no hands. I am a string literal.",
+        "function": "The character answers the impossible direction through the literal nature of its representation.",
+        "literal_boundary": "The line is comedic dialogue; it does not prove anything about a real robot body or physical hands."
+      },
+      {
+        "source_ref": "scema.script.json#/scenes/9/dialogue",
+        "beat_id": "SB10",
+        "status": "present",
+        "cue_type": "callback",
+        "quote": "Now, where is my key fob?",
+        "function": "Returns to the key-fob motif as a closing comic beat.",
+        "literal_boundary": "The question is not an acquisition record and does not establish that a key fob was obtained."
+      }
+    ]
   }
 }

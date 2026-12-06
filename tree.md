@@ -10,6 +10,12 @@ This is a flat, human- and agent-readable index of the repository. It links dire
 - [scema.script.json](scema.script.json) — example scene script.
 - [post-stage-runtime.schema.json](post-stage-runtime.schema.json) — post-stage runtime envelope.
 
+## Global interpretation layer
+
+- [HUMOR_BARRIER.md](HUMOR_BARRIER.md) — global, inherited humor-preservation contract.
+- [humor-barrier/humor-barrier.schema.json](humor-barrier/humor-barrier.schema.json) — validates the shared barrier object.
+- [scema.script.json](scema.script.json) — demonstrates the root container and beat-level cue references.
+
 ## Scene-state and transition layer
 
 - [scene-state/README.md](scene-state/README.md) — separates stage definition, scene state, and state transitions; documents validation boundaries and fixture status.

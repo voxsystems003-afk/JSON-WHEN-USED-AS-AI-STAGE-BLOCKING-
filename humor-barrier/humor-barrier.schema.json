@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/voxsystems003-afk/JSON-WHEN-USED-AS-AI-STAGE-BLOCKING-/blob/main/humor-barrier/humor-barrier.schema.json",
+  "title": "Global Humor Barrier",
+  "description": "A document-root interpretive-preservation container inherited by all scoped stage and project layers. It preserves evidenced humor without assuming every segment is humorous.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "scope",
+    "applies_to",
+    "barrier_role",
+    "humor_presence",
+    "preservation_rules",
+    "ambiguity_rule",
+    "does_not_override",
+    "annotations"
+  ],
+  "properties": {
+    "id": {
+      "const": "HUMOR_BARRIER"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.0\\.0$"
+    },
+    "scope": {
+      "const": "global_inherited"
+    },
+    "applies_to": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "stage_definition",
+          "scene_metadata",
+          "dialogue",
+          "visual_direction",
+          "scene_state",
+          "state_transitions",
+          "examples",
+          "documentation",
+          "summaries",
+          "reviews"
+        ]
+      }
+    },
+    "barrier_role": {
+      "const": "interpretive_preservation_layer_not_a_content_filter"
+    },
+    "humor_presence": {
+      "const": "assess_per_segment"
+    },
+    "preservation_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preserve_original_wording",
+        "preserve_character_voice",
+        "preserve_timing_and_sequence",
+        "preserve_visual_and_delayed_gags",
+        "preserve_callbacks_and_context",
+        "retain_comedic_and_technical_readings_together",
+        "do_not_discard_as_noise_or_typo",
+        "do_not_invent_unmarked_humor"
+      ],
+      "properties": {
+        "preserve_original_wording": {
+          "const": true
+        },
+        "preserve_character_voice": {
+          "const": true
+        },
+        "preserve_timing_and_sequence": {
+          "const": true
+        },
+        "preserve_visual_and_delayed_gags": {
+          "const": true
+        },
+        "preserve_callbacks_and_context": {
+          "const": true
+        },
+        "retain_comedic_and_technical_readings_together": {
+          "const": true
+        },
+        "do_not_discard_as_noise_or_typo": {
+          "const": true
+        },
+        "do_not_invent_unmarked_humor": {
+          "const": true
+        }
+      }
+    },
+    "ambiguity_rule": {
+      "const": "preserve_and_flag; ask_before_removal_or_rewrite"
+    },
+    "does_not_override": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "safety_and_policy_constraints",
+          "factuality_and_evidence",
+          "explicit_user_correction"
+        ]
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_ref",
+          "status",
+          "cue_type",
+          "quote",
+          "function",
+          "literal_boundary"
+        ],
+        "properties": {
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "beat_id": {
+            "type": "string",
+            "pattern": "^SB[0-9]{1,6}$"
+          },
+          "status": {
+            "enum": [
+              "present",
+              "ambiguous"
+            ]
+          },
+          "cue_type": {
+            "enum": [
+              "irony",
+              "wordplay",
+              "metaphor",
+              "character_banter",
+              "role_incongruity",
+              "running_gag",
+              "delayed_visual_gag",
+              "callback",
+              "meta_humor",
+              "other"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "literal_boundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timing_note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
