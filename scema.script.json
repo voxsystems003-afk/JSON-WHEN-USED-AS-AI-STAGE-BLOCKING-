@@ -154,11 +154,11 @@
       {
         "source_ref": "scema.script.json#/scenes/9/dialogue",
         "beat_id": "SB10",
-        "status": "present",
-        "cue_type": "callback",
+        "status": "ambiguous",
+        "cue_type": "character_banter",
         "quote": "Now, where is my key fob?",
-        "function": "Returns to the key-fob motif as a closing comic beat.",
-        "literal_boundary": "The question is not an acquisition record and does not establish that a key fob was obtained."
+        "function": "Acts as a closing comic tag that shifts from the stage thesis back to a concrete prop/access concern. Its relationship to any earlier key-fob setup must be established from surrounding project context; this script alone contains no earlier key-fob mention.",
+        "literal_boundary": "The question is a closing line, not an acquisition record. The script alone does not establish that a key fob was obtained or that this line callbacks to an earlier key-fob setup."
       }
     ]
   }
