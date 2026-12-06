@@ -67,3 +67,14 @@ test('the HUMOR_BARRIER schema validator rejects invalid declarations', () => {
   duplicateScope.applies_to.push(duplicateScope.applies_to[0]);
   assert.ok(validateJsonSchemaSubset(duplicateScope, schema).some(error => error.includes('duplicate array item')));
 });
+
+
+test('SB10 closing key-fob line is preserved without asserting an unsupported callback', () => {
+  const scene = JSON.parse(fs.readFileSync(path.join(root, 'scema.script.json'), 'utf8'));
+  const cue = scene.humor_barrier.annotations.find(item => item.beat_id === 'SB10');
+  assert.ok(cue);
+  assert.equal(cue.status, 'ambiguous');
+  assert.equal(cue.cue_type, 'character_banter');
+  assert.match(cue.function, /this script alone contains no earlier key-fob mention/);
+  assert.match(cue.literal_boundary, /not an acquisition record/);
+});
