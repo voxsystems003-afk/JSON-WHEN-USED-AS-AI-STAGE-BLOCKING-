@@ -54,3 +54,19 @@ The source dialogue is retained. The annotations explain the cues; they do not r
 [humor-barrier/humor-barrier.schema.json](humor-barrier/humor-barrier.schema.json) defines the barrier object. It validates the barrier object itself, not the entire existing scene script. The existing `post-stage-runtime.schema.json` describes a different root envelope; this first pass does not silently alter that schema or claim the current script conforms to it.
 
 **Design rule:** the HUMOR_BARRIER is everywhere by inheritance, while humor itself is identified only where the material supports it.
+
+
+## Cross-repository inheritance boundary
+
+“Global” means global within the repository/document that declares the barrier. It does **not** mean that a root object in one Git repository silently governs another repository. GitHub connection, shared ownership, links, or sibling status do not create inheritance.
+
+Each participating repository must declare its own root-level `humor_barrier` object and validate it against the shared contract. The declarations are local instances of the same rule, not separate interpretations of the rule.
+
+Pass 3 applies that pattern to both connected projects:
+
+- This repository declares the barrier in `scema.script.json`.
+- `voxsystems003-afk/backstage-verification-game` declares the same barrier at the root of `project-context.json`.
+
+Both instances use the same scope vocabulary and preservation rules. Their local annotations may differ: annotate only humor cues supported by that repository's material. An empty annotation list means no cue has been asserted in that instance; it does not mean the barrier is inactive.
+
+The barrier remains an interpretive-preservation contract. A machine-readable declaration and a passing structural test do not, by themselves, prove that a model or runtime will obey it. No joke classifier or runtime rewrite mechanism is introduced by this pass.
