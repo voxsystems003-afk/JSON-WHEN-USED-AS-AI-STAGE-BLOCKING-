@@ -42,3 +42,10 @@ Instead of writing long prose to explain that a prop is absent, just set `"prop_
   "media_overlay_present": false,
   "break_character": false
 }
+```
+
+## Scene state and state transitions
+
+Stage blocking defines performance direction (`who`, `whom`, `how`). Scene state separately records actors, props, and attachment relationships; JSON Patch records ordered mutations to that state. These layers are intentionally kept separate.
+
+See [Scene State and JSON Patch](scene-state/README.md), the [scene-state schema](scene-state/scene-state.schema.json), the [JSON Patch schema](scene-state/json-patch.schema.json), and the [toaster attachment example](scene-state/examples/attach-toaster-to-tracked-loader.patch.json).
