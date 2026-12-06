@@ -1,0 +1,39 @@
+# JSON WHEN USED AS AI STAGE BLOCKING
+
+> A structured format for describing AI performance conditions, with a separate scene-state layer and explicit JSON Patch state transitions.
+
+This repository distinguishes three related but different things:
+
+1. **Stage definition** — who is speaking, to whom, and how the exchange is mediated.
+2. **Scene state** — structured actors, props, identities, and attachment relationships.
+3. **State transition** — ordered operations that mutate a scene-state document.
+
+Do not infer that a described or patched event has actually occurred. A patch example is not an authoritative scene-state record.
+
+## Start here
+
+- [Project README](README.md)
+- [Flat repository map](tree.md)
+- [Scene-state guide](scene-state/README.md)
+
+## Core schemas
+
+- [Post-stage runtime schema](post-stage-runtime.schema.json)
+- [Scene-state schema](scene-state/scene-state.schema.json)
+- [JSON Patch schema](scene-state/json-patch.schema.json)
+
+## Examples and references
+
+- [Scene script example](scema.script.json)
+- [Physical cabinet scene layout](SCENE_LAYOUT.yaml)
+- [Toaster-to-tracked-loader JSON Patch test fixture](scene-state/examples/attach-toaster-to-tracked-loader.patch.json)
+
+## Toaster fixture status
+
+The toaster attachment patch is retained as a test fixture demonstrating a proposed actor/prop relationship. It does not establish that the toaster has been recovered or attached in the authoritative scene. Confirm the acquisition event and target scene document before applying it.
+
+The scene-state schema permits any nonempty string for `state`; `HeldForClassificationReview` is structurally valid but is not a declared enum member. The schema does not validate cross-record references, unique identifiers, attachment-point existence, event history, or runtime transform semantics.
+
+## Navigation note
+
+Use these direct file links as the repository's curated index. The repository is hosted on GitHub; a repository-level `robots.txt` does not control GitHub's own crawler policy. A separately published GitHub Pages site would have its own origin and crawler policy.
