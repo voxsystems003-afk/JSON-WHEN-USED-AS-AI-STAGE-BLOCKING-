@@ -161,5 +161,27 @@
         "literal_boundary": "The question is a closing line, not an acquisition record. The script alone does not establish that a key fob was obtained or that this line callbacks to an earlier key-fob setup."
       }
     ]
+  },
+  "scene-state": {
+    "context_injections": [
+      {
+        "id": "goat-visual-reference",
+        "scene": "AI at a Call Center",
+        "trigger_phrase": "hey gpt, do you see those goat?",
+        "payload_type": "base64-encoded-image",
+        "payload_status": "not_supplied_to_patch",
+        "payload": null,
+        "target_payoff_beat": {
+          "description": "A later reference to the intentionally planted mountain-goat photos in one cubicle",
+          "beat_id": null,
+          "requested_beat_id": "SB10",
+          "requested_beat_status": "unverified_mismatch",
+          "mismatch_reason": "SB10 in scema.script.json is the closing key-fob line; it contains no mountain-goat setup or payoff."
+        },
+        "interpretation": "preserve_ambiguity",
+        "intent_boundary": "The trigger phrase alone does not establish that a base64 payload is available, that the currently referenced image is the same image, or which later scene beat pays off the goat setup.",
+        "source_context": "The repository's CONTEXT_ALIGNMENT demonstration documents the mountain-goat photos as an intentional delayed visual gag."
+      }
+    ]
   }
 }
