@@ -79,4 +79,6 @@ Both instances use the same scope vocabulary and preservation rules. Their local
 
 The mountain-goat visual gag is explicitly recorded in the repository-root annotation; the four robot-scene cues remain locally annotated in the standalone scene script. This separates repository-wide creative context from scene-local cues.
 
+The mountain-goat visual gag is explicitly recorded in the repository-root annotation; the four robot-scene cues remain locally annotated in the standalone scene script. This separates repository-wide creative context from scene-local cues.
+
 The barrier remains an interpretive-preservation contract. A machine-readable declaration and a passing structural test do not, by themselves, prove that a model or runtime will obey it. No joke classifier or runtime rewrite mechanism is introduced by this pass.
