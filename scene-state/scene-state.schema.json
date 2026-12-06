@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/voxsystems003-afk/JSON-WHEN-USED-AS-AI-STAGE-BLOCKING-/blob/main/scene-state/scene-state.schema.json",
+  "title": "Vox Systems Scene State Schema",
+  "description": "Structural schema for persistent actors and key props. Cross-reference and runtime attachment checks are application-level responsibilities.",
+  "type": "object",
+  "required": [
+    "actors",
+    "key_props"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      }
+    },
+    "key_props": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/keyProp"
+      }
+    }
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "required": [
+        "actor_id"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "held_item_ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "References the prop_id of the item held by this actor."
+        }
+      },
+      "additionalProperties": true
+    },
+    "keyProp": {
+      "type": "object",
+      "required": [
+        "prop_id",
+        "name",
+        "category",
+        "parent_actor",
+        "attachment_point",
+        "transform_space",
+        "relative_transform",
+        "scale",
+        "target_height_cm",
+        "state",
+        "primary_color_hex"
+      ],
+      "properties": {
+        "prop_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_actor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "References an actor_id in actors."
+        },
+        "attachment_point": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transform_space": {
+          "type": "string",
+          "enum": [
+            "parent_relative",
+            "world"
+          ]
+        },
+        "relative_transform": {
+          "type": "object",
+          "required": [
+            "pos_x",
+            "pos_y",
+            "pos_z",
+            "rot_pitch",
+            "rot_yaw",
+            "rot_roll"
+          ],
+          "properties": {
+            "pos_x": {
+              "type": "number"
+            },
+            "pos_y": {
+              "type": "number"
+            },
+            "pos_z": {
+              "type": "number"
+            },
+            "rot_pitch": {
+              "type": "number"
+            },
+            "rot_yaw": {
+              "type": "number"
+            },
+            "rot_roll": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "target_height_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_color_hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
