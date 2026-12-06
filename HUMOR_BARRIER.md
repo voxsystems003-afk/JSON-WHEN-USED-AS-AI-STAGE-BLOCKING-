@@ -47,7 +47,7 @@ The root `humor_barrier` has been added to [scema.script.json](scema.script.json
 
 - SB04: “The fourth wall is made of brackets.” The metaphor is funny and describes the JSON boundary.
 - SB07–SB08: the impossible instruction to pick up a prop meets the reply “I am a string literal.” The joke is also about the difference between stage direction and textual representation.
-- SB10: “Now, where is my key fob?” is a callback. It is not an acquisition record.
+- SB10: “Now, where is my key fob?” is preserved as an **ambiguous closing character beat**, not asserted as a callback: this script contains no earlier key-fob setup. It is not an acquisition record.
 
 The source dialogue is retained. The annotations explain the cues; they do not replace the script.
 
