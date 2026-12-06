@@ -12,6 +12,8 @@ This is a flat, human- and agent-readable index of the repository. It links dire
 
 ## Global interpretation layer
 
+- [project-context.json](project-context.json) — canonical repository-root HUMOR_BARRIER declaration, including the delayed mountain-goat visual-gag intent.
+- [tests/humor-barrier.test.js](tests/humor-barrier.test.js) — validates project and standalone declarations against the HUMOR_BARRIER schema subset and checks source cue references.
 - [HUMOR_BARRIER.md](HUMOR_BARRIER.md) — global, inherited humor-preservation contract.
 - [humor-barrier/humor-barrier.schema.json](humor-barrier/humor-barrier.schema.json) — validates the shared barrier object.
 - [scema.script.json](scema.script.json) — demonstrates the root container and beat-level cue references.
