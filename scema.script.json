@@ -82,5 +82,106 @@
     "whom": "The User",
     "how": "Screen, right now",
     "action": "Realize you just read the explanation, and the explanation was the demonstration."
+  },
+  "humor_barrier": {
+    "id": "HUMOR_BARRIER",
+    "version": "1.0.0",
+    "scope": "global_inherited",
+    "applies_to": [
+      "stage_definition",
+      "scene_metadata",
+      "dialogue",
+      "visual_direction",
+      "scene_state",
+      "state_transitions",
+      "examples",
+      "documentation",
+      "summaries",
+      "reviews",
+      "source_code",
+      "user_interface_text",
+      "gameplay_events",
+      "test_fixtures",
+      "repository_metadata",
+      "developer_examples"
+    ],
+    "barrier_role": "interpretive_preservation_layer_not_a_content_filter",
+    "humor_presence": "assess_per_segment",
+    "preservation_rules": {
+      "preserve_original_wording": true,
+      "preserve_character_voice": true,
+      "preserve_timing_and_sequence": true,
+      "preserve_visual_and_delayed_gags": true,
+      "preserve_callbacks_and_context": true,
+      "retain_comedic_and_technical_readings_together": true,
+      "do_not_discard_as_noise_or_typo": true,
+      "do_not_invent_unmarked_humor": true
+    },
+    "ambiguity_rule": "preserve_and_flag; ask_before_removal_or_rewrite",
+    "does_not_override": [
+      "safety_and_policy_constraints",
+      "factuality_and_evidence",
+      "explicit_user_correction"
+    ],
+    "annotations": [
+      {
+        "source_ref": "scema.script.json#/scenes/3/dialogue",
+        "beat_id": "SB04",
+        "status": "present",
+        "cue_type": "metaphor",
+        "quote": "This is bad stage blocking. The fourth wall is made of brackets.",
+        "function": "Makes the representational boundary funny while also pointing to the JSON/bracket structure.",
+        "literal_boundary": "The brackets are a textual representation, not a physical wall."
+      },
+      {
+        "source_ref": "scema.script.json#/scenes/6/dialogue",
+        "beat_id": "SB07",
+        "status": "present",
+        "cue_type": "role_incongruity",
+        "quote": "Now pick up the prop from the schema.",
+        "function": "Sets up the contrast between a stage direction and what a text-based actor can actually manipulate.",
+        "literal_boundary": "This line is a direction in the script; it does not establish that a physical prop exists."
+      },
+      {
+        "source_ref": "scema.script.json#/scenes/7/dialogue",
+        "beat_id": "SB08",
+        "status": "present",
+        "cue_type": "wordplay",
+        "quote": "There is no prop. I have no hands. I am a string literal.",
+        "function": "The character answers the impossible direction through the literal nature of its representation.",
+        "literal_boundary": "The line is comedic dialogue; it does not prove anything about a real robot body or physical hands."
+      },
+      {
+        "source_ref": "scema.script.json#/scenes/9/dialogue",
+        "beat_id": "SB10",
+        "status": "ambiguous",
+        "cue_type": "character_banter",
+        "quote": "Now, where is my key fob?",
+        "function": "Acts as a closing comic tag that shifts from the stage thesis back to a concrete prop/access concern. Its relationship to any earlier key-fob setup must be established from surrounding project context; this script alone contains no earlier key-fob mention.",
+        "literal_boundary": "The question is a closing line, not an acquisition record. The script alone does not establish that a key fob was obtained or that this line callbacks to an earlier key-fob setup."
+      }
+    ]
+  },
+  "scene-state": {
+    "context_injections": [
+      {
+        "id": "goat-visual-reference",
+        "scene": "AI at a Call Center",
+        "trigger_phrase": "hey gpt, do you see those goat?",
+        "payload_type": "base64-encoded-image",
+        "payload_status": "not_supplied_to_patch",
+        "payload": null,
+        "target_payoff_beat": {
+          "description": "A later reference to the intentionally planted mountain-goat photos in one cubicle",
+          "beat_id": null,
+          "requested_beat_id": "SB10",
+          "requested_beat_status": "unverified_mismatch",
+          "mismatch_reason": "SB10 in scema.script.json is the closing key-fob line; it contains no mountain-goat setup or payoff."
+        },
+        "interpretation": "preserve_ambiguity",
+        "intent_boundary": "The trigger phrase alone does not establish that a base64 payload is available, that the currently referenced image is the same image, or which later scene beat pays off the goat setup.",
+        "source_context": "The repository's CONTEXT_ALIGNMENT demonstration documents the mountain-goat photos as an intentional delayed visual gag."
+      }
+    ]
   }
 }

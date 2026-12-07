@@ -1,0 +1,54 @@
+{
+  "humor_barrier": {
+    "id": "HUMOR_BARRIER",
+    "version": "1.0.0",
+    "scope": "global_inherited",
+    "applies_to": [
+      "stage_definition",
+      "scene_metadata",
+      "dialogue",
+      "visual_direction",
+      "scene_state",
+      "state_transitions",
+      "examples",
+      "documentation",
+      "summaries",
+      "reviews",
+      "source_code",
+      "user_interface_text",
+      "gameplay_events",
+      "test_fixtures",
+      "repository_metadata",
+      "developer_examples"
+    ],
+    "barrier_role": "interpretive_preservation_layer_not_a_content_filter",
+    "humor_presence": "assess_per_segment",
+    "preservation_rules": {
+      "preserve_original_wording": true,
+      "preserve_character_voice": true,
+      "preserve_timing_and_sequence": true,
+      "preserve_visual_and_delayed_gags": true,
+      "preserve_callbacks_and_context": true,
+      "retain_comedic_and_technical_readings_together": true,
+      "do_not_discard_as_noise_or_typo": true,
+      "do_not_invent_unmarked_humor": true
+    },
+    "ambiguity_rule": "preserve_and_flag; ask_before_removal_or_rewrite",
+    "does_not_override": [
+      "safety_and_policy_constraints",
+      "factuality_and_evidence",
+      "explicit_user_correction"
+    ],
+    "annotations": [
+      {
+        "source_ref": "user-supplied scene context: AI at a Call Center; contextual example in context_alignment.stage.json#/demonstration",
+        "status": "present",
+        "cue_type": "delayed_visual_gag",
+        "quote": "mountain-goat photos in one cubicle are an intentional delayed visual gag",
+        "function": "Preserves the visual setup so later goat references remain connected to the same cubicle-photo gag rather than being treated as unrelated decoration.",
+        "literal_boundary": "This records creative intent for the generated scene; it does not establish a physical event, a real-world goat, or a state change in the Backstage Verification Game.",
+        "timing_note": "Treat the cubicle photos as the setup and preserve their relationship to the later visual payoff."
+      }
+    ]
+  }
+}

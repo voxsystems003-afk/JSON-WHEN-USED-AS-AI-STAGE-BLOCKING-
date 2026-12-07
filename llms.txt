@@ -16,6 +16,14 @@ Do not infer that a described or patched event has actually occurred. A patch ex
 - [Flat repository map](tree.md)
 - [Scene-state guide](scene-state/README.md)
 
+## Interpretation barrier
+
+- [HUMOR_BARRIER.md](HUMOR_BARRIER.md) — global inherited context. Preserve humor, character voice, timing, delayed gags, and callbacks through transformations; distinguish comic dialogue from literal facts.
+- [humor-barrier/humor-barrier.schema.json](humor-barrier/humor-barrier.schema.json)
+- The canonical repository-root `humor_barrier` container is [project-context.json](project-context.json); [scema.script.json](scema.script.json) also carries a standalone copy. Humor is assessed per segment; the barrier is globally in scope.
+- The project-root annotation preserves the user's intentional mountain-goat delayed visual gag in the *AI at a Call Center* scene.
+- [tests/humor-barrier.test.js](tests/humor-barrier.test.js) validates the declarations against the contract's supported schema keywords.
+
 ## Core schemas
 
 - [Post-stage runtime schema](post-stage-runtime.schema.json)
