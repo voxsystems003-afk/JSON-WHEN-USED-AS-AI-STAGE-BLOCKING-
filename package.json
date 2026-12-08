@@ -1,0 +1,12 @@
+{
+  "name": "json-ai-stage-blocking",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Ordered Stage One scene-state validation for AI stage blocking.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "validate:stage-one": "node scripts/validate-stage-one.js examples/stage-one/valid-attachment.json"
+  }
+}
