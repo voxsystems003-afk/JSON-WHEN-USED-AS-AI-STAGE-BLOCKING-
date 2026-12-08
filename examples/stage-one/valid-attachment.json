@@ -1,0 +1,50 @@
+{
+  "initial_state_json": "{\n  \"actors\": [\n    {\n      \"actor_id\": \"actor_tracked_loader\"\n    }\n  ],\n  \"key_props\": []\n}",
+  "patch_json": "[\n  {\n    \"op\": \"add\",\n    \"path\": \"/actors/0/held_item_ref\",\n    \"value\": \"prop_toaster\"\n  },\n  {\n    \"op\": \"add\",\n    \"path\": \"/key_props/-\",\n    \"value\": {\n      \"prop_id\": \"prop_toaster\",\n      \"name\": \"Recovered Household Toaster\",\n      \"category\": \"attached_prop\",\n      \"parent_actor\": \"actor_tracked_loader\",\n      \"attachment_point\": \"ParcelGrip\",\n      \"transform_space\": \"parent_relative\",\n      \"relative_transform\": {\n        \"pos_x\": 0,\n        \"pos_y\": 0,\n        \"pos_z\": 0,\n        \"rot_pitch\": 0,\n        \"rot_yaw\": 0,\n        \"rot_roll\": 0\n      },\n      \"scale\": 1,\n      \"target_height_cm\": 22,\n      \"state\": \"HeldForClassificationReview\",\n      \"primary_color_hex\": \"#B7B7B7\"\n    }\n  }\n]",
+  "transition_policy": {
+    "policy_id": "example-toaster-attachment",
+    "version": "1.0.0",
+    "preconditions_scope": "ordered_state",
+    "rules": [
+      {
+        "op": "add",
+        "path": "/actors/0/held_item_ref",
+        "index": 0,
+        "decision": "allow",
+        "requires": [
+          {
+            "path": "/actors/0/actor_id",
+            "equals": "actor_tracked_loader"
+          },
+          {
+            "path": "/key_props",
+            "equals": []
+          }
+        ]
+      },
+      {
+        "op": "add",
+        "path": "/key_props/-",
+        "index": 1,
+        "decision": "allow",
+        "requires": [
+          {
+            "path": "/actors/0/held_item_ref",
+            "equals": "prop_toaster"
+          }
+        ]
+      }
+    ]
+  },
+  "actor_capabilities": {
+    "catalog_id": "example-tracked-loader-capabilities",
+    "version": "1.0.0",
+    "actors": {
+      "actor_tracked_loader": {
+        "attachment_points": [
+          "ParcelGrip"
+        ]
+      }
+    }
+  }
+}
