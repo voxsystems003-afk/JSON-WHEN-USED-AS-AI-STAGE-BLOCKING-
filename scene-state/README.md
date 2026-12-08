@@ -10,6 +10,10 @@ This directory defines a scene-state layer alongside the repository's AI stage-b
 
 The existing `post-stage-runtime.schema.json` remains the post-stage performance/runtime envelope. It is not repurposed as an actor-and-prop database.
 
+## THE ORDER governs validation
+
+The exact Stage One sequence is defined in [THE_ORDER.md](../THE_ORDER.md). Run its six gates in order: incoming structure, references, transition permission, ordered patch application, resulting-scene validation, and reproducibility. A gate advances only on `TRUE`; `FALSE` or `UNVERIFIED` stops progression. The order of operations inside the JSON Patch array must also be preserved exactly.
+
 ## Files
 
 - [`scene-state.schema.json`](scene-state.schema.json) defines the structural shape of `actors` and `key_props`.

@@ -52,6 +52,21 @@ Instead of writing long prose to explain that a prop is absent, use a value such
 
 A stage direction does not prove that an event has occurred. A JSON Patch example is not an authoritative scene-state record.
 
+## THE ORDER
+
+Validation is a sequence, not a collection of interchangeable checks. The canonical six-gate Stage One sequence and verdict rules are defined in [THE_ORDER.md](THE_ORDER.md). The executable validator and regression tests now implement that contract for the repository's scene-state and JSON Patch documents.
+
+## Run Stage One
+
+Requires Node.js 22 or newer. From the repository root:
+
+```sh
+npm test
+npm run validate:stage-one
+```
+
+The example is intentionally explicit: it supplies a versioned transition policy and actor-capability catalogue, so all six gates can return `TRUE`. Missing authority or capability data returns `UNVERIFIED`; the runner does not invent permissions. The validator implements a bounded JSON Schema keyword set and an RFC 6902 operation subset; see [THE_ORDER.md](THE_ORDER.md) for its limits.
+
 ## Core Files
 
 - [Post-stage runtime schema](post-stage-runtime.schema.json)
