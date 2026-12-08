@@ -149,13 +149,35 @@ The test happens first, sees `1`, and fails. The later replacement is never reac
 
 This pair is a regression test for sequence preservation: same initial document, same two operations, different order, different result.
 
-## Evidence boundary
+## Executable implementation and evidence boundary
 
-The repository currently provides structural schemas and a documented toaster attachment patch fixture. Those are useful inputs to a validator, but they do not themselves implement all six gates.
+The Stage One runner is in `src/stage-one.js`. Run it from the repository root with:
 
-In particular, the existing scene-state guide states that cross-record reference checks and patch applicability require application-level validation. A transition-permission contract and deterministic replay harness also need implementation before those gates can be reported as `TRUE`.
+```sh
+npm test
+npm run validate:stage-one
+```
 
-**This document defines the required order; it does not claim that the Stage One validator already exists or passes.**
+The checked-in example is `examples/stage-one/valid-attachment.json`. It supplies a versioned transition policy and a versioned actor-capability catalogue for the example actor. Against the checked-in scene-state and JSON Patch schemas, the example is expected to return six `TRUE` gate records.
+
+The implementation:
+
+- parses the exact raw JSON strings supplied for the initial state and patch;
+- validates them against the supplied schemas, including local JSON Schema references and the keyword subset used by the current repository schemas;
+- checks unique actor/prop IDs and reciprocal parent/held-item references;
+- checks parent-relative attachment points only against a supplied, versioned actor-capability catalogue;
+- requires an explicit, versioned transition policy for each patch operation;
+- applies JSON Patch operations one at a time in the supplied array order and stops at the first failure;
+- validates the complete candidate state again before exposing it;
+- replays the same inputs in a second isolated copy and compares gate records and candidate content.
+
+### Implementation limits
+
+This is a bounded first implementation, not a complete Draft 2020-12 JSON Schema validator or a claim of full RFC 6902 conformance. Unsupported schema assertion keywords return `UNVERIFIED`. The patch runner implements `add`, `remove`, `replace`, `move`, `copy`, and `test`; removing the document root is unsupported and returns `UNVERIFIED`.
+
+Gate 6 proves repeatability only for two isolated executions in the same Node.js process and records runtime/platform details. It does not establish cross-host or future-environment reproducibility. A `TRUE` result means the supplied schemas, policy, capability catalogue, patch, and this validator agreed for that execution. It does not authenticate a user, verify ownership of a YouTube/GitHub account, confirm external website content, establish historical events, or prove that an AI model followed a stage direction.
+
+The toaster example is a test fixture, not a claim that a toaster was recovered in a live scene. Its `TRUE` result is conditional on the explicit example policy and catalogue contained in the fixture.
 
 ## Change-control rule
 
