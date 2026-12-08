@@ -1,0 +1,30 @@
+name: Stage One validator
+
+on:
+  push:
+    branches: [main, docs/the-order]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  stage-one:
+    name: Stage One contract and regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0, Node 24
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Run Stage One regression tests
+        run: npm test
+      - name: Run the verified example
+        run: npm run validate:stage-one
