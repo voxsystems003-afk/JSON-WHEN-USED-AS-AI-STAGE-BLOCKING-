@@ -52,6 +52,10 @@ Instead of writing long prose to explain that a prop is absent, use a value such
 
 A stage direction does not prove that an event has occurred. A JSON Patch example is not an authoritative scene-state record.
 
+## THE ORDER
+
+Validation is a sequence, not a collection of interchangeable checks. The canonical six-gate Stage One sequence, its TRUE/FALSE/UNVERIFIED verdict rules, and an order-sensitive JSON Patch example are defined in [THE_ORDER.md](THE_ORDER.md). Only a TRUE result advances to the next gate. This document defines the required order; it does not claim the validator is already implemented.
+
 ## Core Files
 
 - [Post-stage runtime schema](post-stage-runtime.schema.json)
