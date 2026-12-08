@@ -54,7 +54,18 @@ A stage direction does not prove that an event has occurred. A JSON Patch exampl
 
 ## THE ORDER
 
-Validation is a sequence, not a collection of interchangeable checks. The canonical six-gate Stage One sequence, its TRUE/FALSE/UNVERIFIED verdict rules, and an order-sensitive JSON Patch example are defined in [THE_ORDER.md](THE_ORDER.md). Only a TRUE result advances to the next gate. This document defines the required order; it does not claim the validator is already implemented.
+Validation is a sequence, not a collection of interchangeable checks. The canonical six-gate Stage One sequence and verdict rules are defined in [THE_ORDER.md](THE_ORDER.md). The executable validator and regression tests now implement that contract for the repository's scene-state and JSON Patch documents.
+
+## Run Stage One
+
+Requires Node.js 22 or newer. From the repository root:
+
+```sh
+npm test
+npm run validate:stage-one
+```
+
+The example is intentionally explicit: it supplies a versioned transition policy and actor-capability catalogue, so all six gates can return `TRUE`. Missing authority or capability data returns `UNVERIFIED`; the runner does not invent permissions. The validator implements a bounded JSON Schema keyword set and an RFC 6902 operation subset; see [THE_ORDER.md](THE_ORDER.md) for its limits.
 
 ## Core Files
 
