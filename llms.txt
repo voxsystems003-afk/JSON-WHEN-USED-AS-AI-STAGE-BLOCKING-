@@ -37,3 +37,7 @@ The scene-state schema permits any nonempty string for `state`; `HeldForClassifi
 ## Navigation note
 
 Use these direct file links as the repository's curated index. The repository is hosted on GitHub; a repository-level `robots.txt` does not control GitHub's own crawler policy. A separately published GitHub Pages site would have its own origin and crawler policy.
+
+## Source-attributed narrative archive
+
+- [RECALL.WIN_IN_TEN master archive](archive/RECALL_WIN_IN_TEN_MASTER_ARCHIVE.md) — preserves the report's event order, copy-chain record, sensor telemetry, and unresolved anomalies. Treat it as source-attributed narrative data, not verified event history or authoritative scene state. Token-like secrets are omitted from the public copy.
