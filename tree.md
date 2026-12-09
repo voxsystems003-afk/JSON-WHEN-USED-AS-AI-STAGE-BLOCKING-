@@ -27,3 +27,7 @@ This is a flat, human- and agent-readable index of the repository. It links dire
 ## Interpretation rule
 
 Do not confuse a stage direction with verified scene state, or a JSON Patch fixture with an event record. Confirm the source scene document and event history before applying a state transition.
+
+## Source-attributed narrative archive
+
+- [RECALL.WIN_IN_TEN master archive](archive/RECALL_WIN_IN_TEN_MASTER_ARCHIVE.md) — chronology, Amy copy-chain record, reported event matrices, and unresolved discrepancies. This is a source-attributed narrative archive, not verified event history or authoritative scene state.
