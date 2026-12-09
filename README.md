@@ -68,3 +68,8 @@ A stage direction does not prove that an event has occurred. A JSON Patch exampl
 - [AI-oriented project index](llms.txt)
 
 The toaster attachment patch is a reusable test fixture demonstrating a proposed relationship. It does not assert that the toaster has already been recovered or attached. See the [scene-state guide](scene-state/README.md) for its preconditions and validation boundaries.
+
+
+## Source-attributed archive: RECALL / WIN IN TEN
+
+The [RECALL.WIN_IN_TEN master archive](archive/RECALL_WIN_IN_TEN_MASTER_ARCHIVE.md) preserves a supplied chronology and its unresolved continuity questions. It is a narrative source record, not verified event history or authoritative scene state. Keep source observations, interpretations, and unresolved values distinct. The public copy omits token-like secrets.
